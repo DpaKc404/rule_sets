@@ -10,7 +10,6 @@ zkeen_geoip-colocrossing.txt
 zkeen_geoip-contabo.txt
 zkeen_geoip-datacamp.txt
 zkeen_geoip-digitalocean.txt
-zkeen_geoip-discord.txt
 zkeen_geoip-fastly.txt
 zkeen_geoip-frantech.txt
 zkeen_geoip-gcore.txt
@@ -25,6 +24,5 @@ zkeen_geoip-meta.txt
 zkeen_geoip-oracle.txt
 zkeen_geoip-ovh.txt
 zkeen_geoip-scaleway.txt
-zkeen_geoip-telegram.txt
 zkeen_geoip-vodafone.txt
 zkeen_geoip-vultr.txt
