@@ -48,6 +48,8 @@ jobs:
           ls -1 *.srs | tee generated_files.txt
           echo ""
           echo "Total files: $(ls -1 *.srs | wc -l)"
+          test -s geoip-txt/zkeen_geoip-cloudflare.txt
+          echo "GeoIP TXT files: $(find geoip-txt -name '*.txt' | wc -l)"
 
       - name: Get next release number
         id: release_info
@@ -95,6 +97,6 @@ jobs:
           gh release create test \
             --title "${{ steps.release_info.outputs.name }}" \
             --notes "Automated rule sets update for ${{ steps.release_info.outputs.date }}" \
-            $FILES_TO_UPLOAD
+            $FILES_TO_UPLOAD geoip-txt/*.txt
         env:
           GH_TOKEN: ${{ github.token }}
