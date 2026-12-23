@@ -378,6 +378,21 @@ fi
 
 echo ""
 
+# Export all GeoIP text lists, independently of the SRS allowlist.
+mkdir -p "$PROJECT_ROOT/geoip-txt"
+for source in AntiFilter V2Fly ZkeenIP MetaCubeX; do
+  case "$source" in
+    AntiFilter) prefix=antifilter ;;
+    V2Fly) prefix=v2fly ;;
+    ZkeenIP) prefix=zkeen ;;
+    MetaCubeX) prefix=metacx ;;
+  esac
+  for file in "GeoIP $source"/geoip-*.txt; do
+    [ -f "$file" ] || continue
+    cp "$file" "$PROJECT_ROOT/geoip-txt/${prefix}_$(basename "$file")"
+  done
+done
+
 echo "=== Cleanup ==="
 
 echo ""
