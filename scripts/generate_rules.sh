@@ -378,20 +378,25 @@ fi
 
 echo ""
 
-# Export all GeoIP text lists, independently of the SRS allowlist.
-mkdir -p "$PROJECT_ROOT/geoip-txt"
-for source in AntiFilter V2Fly ZkeenIP MetaCubeX; do
-  case "$source" in
-    AntiFilter) prefix=antifilter ;;
-    V2Fly) prefix=v2fly ;;
-    ZkeenIP) prefix=zkeen ;;
-    MetaCubeX) prefix=metacx ;;
-  esac
-  for file in "GeoIP $source"/geoip-*.txt; do
-    [ -f "$file" ] || continue
-    cp "$file" "$PROJECT_ROOT/geoip-txt/${prefix}_$(basename "$file")"
-  done
-done
+# Publish only the explicitly selected Zkeen GeoIP TXT lists.
+TXT_LIST="$PROJECT_ROOT/filelist-txt.txt"
+TXT_DIR="$PROJECT_ROOT/geoip-txt"
+rm -rf "$TXT_DIR"
+mkdir -p "$TXT_DIR"
+while IFS= read -r name || [ -n "$name" ]; do
+  name=${name%$'\r'}
+  [[ -z "$name" || "$name" == \#* ]] && continue
+  if [[ ! "$name" =~ ^zkeen_geoip-[a-z0-9-]+\.txt$ || "$name" == zkeen_geoip-ru.txt ]]; then
+    echo "Invalid TXT selection: $name" >&2
+    exit 1
+  fi
+  source="GeoIP ZkeenIP/${name#zkeen_}"
+  if [ ! -s "$source" ]; then
+    echo "Missing or empty TXT source: $source" >&2
+    exit 1
+  fi
+  cp "$source" "$TXT_DIR/$name"
+done < "$TXT_LIST"
 
 echo "=== Cleanup ==="
 
