@@ -80,6 +80,12 @@ var geoipCmd = &cobra.Command{
 			if err != nil {
 				log.Fatal(err)
 			}
+
+			// Export the same CIDRs as plain text, alongside the SRS.
+			txtPath := strings.TrimSuffix(srsPath, ".srs") + ".txt"
+			if err := os.WriteFile(txtPath, []byte(strings.Join(headlessRule.IPCIDR, "\n")+"\n"), 0644); err != nil {
+				log.Fatal(err)
+			}
 		}
 	},
 }
